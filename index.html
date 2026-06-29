@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OWD — Wireframe Screens</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#D8D8D8;padding:36px;color:#222}
+
+/* ── Canvas Header ── */
+.canvas-title{font-size:20px;font-weight:700;margin-bottom:4px;letter-spacing:-.01em}
+.canvas-sub{font-size:12px;color:#666;margin-bottom:22px}
+
+/* ── Legend ── */
+.legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:#fff;border:1.5px solid #C0C0C0;border-radius:6px;padding:12px 16px;margin-bottom:28px}
+.legend-ttl{font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.08em;width:100%;margin-bottom:2px}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:#444}
+.ls{width:18px;height:12px;border-radius:2px;flex-shrink:0}
+
+/* ── Screen Grid ── */
+.screen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+
+/* ── Screen Card ── */
+.sc-wrap{display:flex;flex-direction:column;gap:6px}
+.sc-meta{display:flex;align-items:center;gap:7px}
+.sc-tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;letter-spacing:.03em;flex-shrink:0}
+.tag-c{background:#DDEAF8;color:#1a4b8a}
+.tag-s{background:#DDEEDD;color:#1a5c30}
+.tag-a{background:#F5E8D4;color:#7a4500}
+.sc-name{font-size:12px;font-weight:600;color:#333}
+
+/* ── Wireframe Frame ── */
+.wf{width:100%;border:1.5px solid #AAAAAA;border-radius:5px;overflow:hidden;background:#EFEFEF;position:relative}
+
+/* ── Top Bar ── */
+.tb{height:32px;background:#3A3A3A;display:flex;align-items:center;padding:0 8px;gap:6px}
+.tb-logo{width:18px;height:18px;border-radius:50%;background:#666;flex-shrink:0}
+.tb-titles{display:flex;flex-direction:column;gap:2px;flex:1}
+.tb-t1{height:5px;background:#888;border-radius:1px;width:76px}
+.tb-t2{height:3px;background:#666;border-radius:1px;width:54px}
+.tb-tabs{display:flex;gap:3px;margin-left:auto}
+.tb-tab{height:16px;border-radius:3px;background:#555;border:1px solid #666}
+.tb-tab.on{background:#CCCCCC;border-color:#CCCCCC}
+
+/* ── Body ── */
+.body{display:flex}
+
+/* ── Sidebar ── */
+.sb{background:#E6E6E6;border-right:1px solid #CCCCCC;padding:7px 5px;flex-shrink:0;display:flex;flex-direction:column;gap:8px}
+.sb-sec{}
+.sb-lbl{height:4px;background:#BBBBBB;border-radius:1px;width:52%;margin-bottom:5px}
+.sb-item{height:18px;border-radius:3px;display:flex;align-items:center;padding:0 5px;gap:4px;margin-bottom:2px}
+.sb-item.on{background:#CCCCCC}
+.sb-ic{width:7px;height:7px;border-radius:1px;background:#999;flex-shrink:0}
+.sb-tx{height:4px;background:#BBBBBB;border-radius:1px;flex:1}
+
+/* ── Content Area ── */
+.ct{flex:1;padding:9px;background:#F3F3F3;display:flex;flex-direction:column;gap:0;overflow:hidden}
+
+/* ── Wireframe Primitives ── */
+.pg-h{height:8px;background:#2A2A2A;border-radius:2px;width:44%;margin-bottom:4px}
+.pg-s{height:4px;background:#C0C0C0;border-radius:1px;width:66%;margin-bottom:8px}
+.card{background:#FFFFFF;border:1px solid #DDDDDD;border-radius:4px;padding:8px;margin-bottom:6px}
+.sec-h{height:4px;background:#AAAAAA;border-radius:1px;width:48%;margin-bottom:7px;padding-bottom:6px;border-bottom:1px solid #EBEBEB}
+.lbl{height:4px;background:#AAAAAA;border-radius:1px;width:38%;margin-bottom:3px}
+.field{height:16px;background:#F8F8F8;border:1px solid #D4D4D4;border-radius:3px;margin-bottom:4px}
+.tarea{height:28px;background:#F8F8F8;border:1px solid #D4D4D4;border-radius:3px;margin-bottom:4px}
+.tx-dk{height:4px;background:#444;border-radius:1px}
+.tx-md{height:4px;background:#AAAAAA;border-radius:1px}
+.tx-lt{height:4px;background:#CCCCCC;border-radius:1px}
+.divider{height:1px;background:#E4E4E4;margin:5px 0}
+.btn-row{display:flex;gap:4px;justify-content:flex-end;margin-top:5px;padding-top:5px;border-top:1px solid #EBEBEB}
+.btn{height:16px;border-radius:3px;background:#CCCCCC;flex-shrink:0}
+.btn.p{background:#444}
+.btn.d{background:#EBEBEB;border:1px solid #AAAAAA}
+.badge{height:10px;border-radius:8px;background:#CCCCCC;display:inline-block;flex-shrink:0}
+.sig{border:1px dashed #C8C8C8;border-radius:3px;padding:6px 4px;text-align:center}
+.sig-n{height:5px;background:#888;border-radius:1px;width:65%;margin:0 auto 3px}
+.sig-p{height:3px;background:#CCCCCC;border-radius:1px;width:80%;margin:0 auto 2px}
+.stat{background:#FFF;border:1px solid #DDD;border-radius:4px;padding:6px 7px}
+.stat-v{height:13px;background:#888;border-radius:2px;width:42%;margin-bottom:3px}
+.stat-l{height:3px;background:#CCCCCC;border-radius:1px;width:65%}
+.stat-s{height:3px;background:#DDDDDD;border-radius:1px;width:44%;margin-top:2px}
+.info-r{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #EEEEEE}
+.info-l{height:4px;background:#CCCCCC;border-radius:1px;width:42%}
+.info-v{height:4px;background:#888;border-radius:1px;width:26%}
+.tbl-h{background:#EBEBEB;display:flex;gap:3px;padding:4px 5px;border:1px solid #D8D8D8;border-bottom:none}
+.tbl-hc{height:4px;background:#AAAAAA;border-radius:1px;flex:1}
+.tbl-r{display:flex;gap:3px;padding:5px 5px;border:1px solid #D8D8D8;border-top:none;background:#FAFAFA}
+.tbl-r:nth-child(odd){background:#F4F4F4}
+.tbl-c{height:4px;background:#CCCCCC;border-radius:1px;flex:1}
+.tbl-c.dk{background:#AAAAAA}
+.chk-g{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:5px}
+.chk{height:14px;padding:0 6px;border:1px solid #CCCCCC;border-radius:3px;background:#FFF;display:inline-flex;align-items:center;gap:3px}
+.chk-sq{width:6px;height:6px;border:1px solid #AAAAAA;border-radius:1px;flex-shrink:0}
+.chk-l{height:4px;background:#CCCCCC;border-radius:1px;width:22px}
+.bar-wrap{display:flex;align-items:flex-end;gap:3px;height:44px;margin:4px 0 2px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bar{border-radius:2px 2px 0 0;width:100%;background:#BBBBBB}
+.bar-l{height:3px;background:#D8D8D8;border-radius:1px;width:90%}
+.prog-row{margin-bottom:4px}
+.prog-hd{display:flex;justify-content:space-between;margin-bottom:2px}
+.prog-tl{height:3px;background:#DDDDDD;border-radius:1px;width:35%}
+.prog-vl{height:3px;background:#AAAAAA;border-radius:1px;width:16%}
+.prog-track{height:5px;background:#EEEEEE;border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;border-radius:2px;background:#AAAAAA}
+.st-bar{display:flex;border:1px solid #D8D8D8;border-radius:3px;overflow:hidden;margin-bottom:6px}
+.st-step{flex:1;height:13px;display:flex;align-items:center;justify-content:center;border-right:1px solid #D8D8D8}
+.st-step:last-child{border-right:none}
+.st-step.dn{background:#D0D0D0}
+.st-step.cu{background:#BBBBBB}
+.st-step.wt{background:#F2F2F2}
+.st-tx{height:3px;background:#999;border-radius:1px;width:52%}
+.tl-item{display:flex;gap:5px;padding-bottom:6px;position:relative}
+.tl-item:not(:last-child)::before{content:'';position:absolute;left:5px;top:13px;bottom:0;width:1px;background:#D8D8D8}
+.tl-dot{width:11px;height:11px;border-radius:50%;border:1.5px solid #BBBBBB;background:#EEEEEE;flex-shrink:0;margin-top:1px}
+.tl-dot.dn{background:#CCCCCC;border-color:#999}
+.tl-body{flex:1;display:flex;flex-direction:column;gap:2px}
+.act-item{display:flex;gap:5px;padding:4px 0;border-bottom:1px solid #EEEEEE}
+.act-ic{width:20px;height:20px;border-radius:50%;background:#DDDDDD;flex-shrink:0}
+.toggle{width:18px;height:9px;border-radius:5px;background:#CCCCCC;flex-shrink:0}
+.avatar{border-radius:50%;background:#CCCCCC;flex-shrink:0}
+.filter-bar{display:flex;gap:4px}
+.ann{position:absolute;top:5px;right:5px;background:#3A3A3A;color:#fff;font-size:8px;font-weight:700;padding:2px 5px;border-radius:2px;letter-spacing:.05em;z-index:5}
+
+/* ── Utility ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px}
+.flex{display:flex}
+.gap4{gap:4px}
+.gap6{gap:6px}
+.f1{flex:1}
+.mb3{margin-bottom:3px}
+.mb4{margin-bottom:4px}
+.mb5{margin-bottom:5px}
+.mb6{margin-bottom:6px}
+.mb8{margin-bottom:8px}
+.jcsb{justify-content:space-between}
+.aic{align-items:center}
+
+/* ── Properties Table ── */
+.props-wrap{margin-top:46px}
+.props-title{font-size:15px;font-weight:700;margin-bottom:14px}
+.props-tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:6px;overflow:hidden;border:1.5px solid #C0C0C0;font-size:11px}
+.props-tbl th{background:#3A3A3A;color:#fff;padding:8px 12px;text-align:left;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+.props-tbl td{padding:7px 12px;border-bottom:1px solid #E8E8E8;color:#333;vertical-align:middle}
+.props-tbl tr:last-child td{border-bottom:none}
+.props-tbl tr:nth-child(even) td{background:#FAFAFA}
+.tbl-sec td{background:#555!important;color:#fff!important;font-weight:700;font-size:10px;letter-spacing:.05em}
+.comp{font-weight:700;color:#111}
+.ptag{display:inline-block;padding:1px 6px;border-radius:8px;font-size:9px;font-weight:700;background:#E8E8E8;color:#555;margin:1px 2px 1px 0}
+</style>
+</head>
+<body>
+
+<div class="canvas-title">OWD — Web-Based Consumer Servicing System · Wireframes</div>
+<div class="canvas-sub">12 screens across 3 portals · Grayscale wireframe · For Figma import via HTML to Figma plugin</div>
+
+<!-- Legend -->
+<div class="legend">
+  <div class="legend-ttl">Wireframe Legend</div>
+  <div class="legend-item"><div class="ls" style="background:#2A2A2A"></div>Page title</div>
+  <div class="legend-item"><div class="ls" style="background:#fff;border:1px solid #CCC"></div>Card / container</div>
+  <div class="legend-item"><div class="ls" style="background:#F8F8F8;border:1px solid #CCC"></div>Form field / input</div>
+  <div class="legend-item"><div class="ls" style="background:#AAA"></div>Label / body text</div>
+  <div class="legend-item"><div class="ls" style="background:#444;border-radius:3px"></div>Primary button</div>
+  <div class="legend-item"><div class="ls" style="background:#CCC;border-radius:3px"></div>Default button</div>
+  <div class="legend-item"><div class="ls" style="background:#CCC;border-radius:8px"></div>Badge / status pill</div>
+  <div class="legend-item"><div class="ls" style="border:1px dashed #CCC;border-radius:3px"></div>Signature / dashed box</div>
+  <div class="legend-item"><div class="ls" style="background:#CCC;border-radius:50%;width:12px;height:12px"></div>Avatar / icon circle</div>
+  <div class="legend-item"><div class="ls" style="background:#BBBBBB;border-radius:2px 2px 0 0"></div>Bar chart bar</div>
+  <div class="legend-item"><div class="ls" style="background:#AAAAAA;border-radius:2px"></div>Progress bar fill</div>
+</div>
+
+<!-- ══════════ SCREEN GRID ══════════ -->
+<div class="screen-grid">
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━ C-1 ━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div class="sc-wrap">
+  <div class="sc-meta">
+    <span class="sc-tag tag-c">Consumer · C-1</span>
+    <span class="sc-name">File a Service Request</span>
+  </div>
+  <div class="wf" style="height:330px">
+    <div class="ann">C-1</div>
+    <div class="tb">
+      <div class="tb-logo"></div>
+      <div class="tb-titles"><div class="tb-t1"></div><div class="tb-t2"></div></div>
+      <div class="tb-tabs">
+        <div class="tb-tab on" style="width:48px"></div>
+        <div class="tb-tab" style="width:34px"></div>
+        <div class="tb-tab" style="width:34px"></div>
+      </div>
+    </div>
+    <div class="body" style="height:298px">
+      <div class="sb" style="width:66px">
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item on"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+      </div>
+      <div class="ct">
+        <div class="pg-h mb3"></div>
+        <div class="pg-s mb6"></div>
+        <div class="card">
+          <div class="sec-h mb5"></div>
+          <div class="g2 mb4">
+            <div><div class="lbl"></div><div class="field"></div></div>
+            <div><div class="lbl"></div><div class="field"></div></div>
+          </div>
+          <div class="mb4"><div class="lbl"></div><div class="field"></div></div>
+          <div class="g2 mb5">
+            <div><div class="lbl"></div><div class="field"></div></div>
+            <div><div class="lbl"></div><div class="field"></div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="sec-h mb5"></div>
+          <div class="chk-g">
+            <div class="chk"><div class="chk-sq"></div><div class="chk-l"></div></div>
+            <div class="chk"><div class="chk-sq"></div><div class="chk-l"></div></div>
+            <div class="chk"><div class="chk-sq"></div><div class="chk-l"></div></div>
+            <div class="chk"><div class="chk-sq"></div><div class="chk-l"></div></div>
+            <div class="chk"><div class="chk-sq"></div><div class="chk-l"></div></div>
+            <div class="chk"><div class="chk-sq"></div><div class="chk-l"></div></div>
+            <div class="chk"><div class="chk-sq"></div><div class="chk-l"></div></div>
+            <div class="chk"><div class="chk-sq"></div><div class="chk-l"></div></div>
+            <div class="chk"><div class="chk-sq"></div><div class="chk-l"></div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="sec-h mb5"></div>
+          <div class="g3 mb5">
+            <div class="sig"><div class="sig-n"></div><div class="sig-p"></div><div class="sig-p"></div></div>
+            <div class="sig"><div class="sig-n"></div><div class="sig-p"></div><div class="sig-p"></div></div>
+            <div class="sig"><div class="sig-n"></div><div class="sig-p"></div><div class="sig-p"></div></div>
+          </div>
+          <div class="btn-row">
+            <div class="btn" style="width:40px"></div>
+            <div class="btn p" style="width:64px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━ C-2 ━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div class="sc-wrap">
+  <div class="sc-meta">
+    <span class="sc-tag tag-c">Consumer · C-2</span>
+    <span class="sc-name">My Requests</span>
+  </div>
+  <div class="wf" style="height:330px">
+    <div class="ann">C-2</div>
+    <div class="tb">
+      <div class="tb-logo"></div>
+      <div class="tb-titles"><div class="tb-t1"></div><div class="tb-t2"></div></div>
+      <div class="tb-tabs">
+        <div class="tb-tab on" style="width:48px"></div>
+        <div class="tb-tab" style="width:34px"></div>
+        <div class="tb-tab" style="width:34px"></div>
+      </div>
+    </div>
+    <div class="body" style="height:298px">
+      <div class="sb" style="width:66px">
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item on"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+      </div>
+      <div class="ct">
+        <div class="pg-h mb3"></div>
+        <div class="pg-s mb6"></div>
+        <div class="card mb5">
+          <div class="tbl-h">
+            <div class="tbl-hc"></div><div class="tbl-hc"></div>
+            <div class="tbl-hc"></div><div class="tbl-hc" style="max-width:32px"></div>
+            <div class="tbl-hc" style="max-width:26px"></div>
+          </div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:32px"></div><div class="btn" style="width:22px;height:12px"></div></div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:32px"></div><div class="btn" style="width:22px;height:12px"></div></div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:32px"></div><div class="btn" style="width:22px;height:12px"></div></div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:32px"></div><div class="btn" style="width:22px;height:12px"></div></div>
+        </div>
+        <!-- Request Detail Modal Preview -->
+        <div class="card" style="border-style:dashed;border-color:#C0C0C0">
+          <div class="tx-dk mb4" style="width:52%"></div>
+          <div class="st-bar">
+            <div class="st-step dn"><div class="st-tx"></div></div>
+            <div class="st-step dn"><div class="st-tx"></div></div>
+            <div class="st-step cu"><div class="st-tx"></div></div>
+            <div class="st-step wt"><div class="st-tx" style="background:#CCC"></div></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot dn"></div>
+            <div class="tl-body"><div class="tx-dk mb3" style="width:60%"></div><div class="tx-lt" style="width:75%"></div></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot dn"></div>
+            <div class="tl-body"><div class="tx-dk mb3" style="width:55%"></div><div class="tx-lt" style="width:70%"></div></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-body"><div class="tx-md mb3" style="width:50%"></div><div class="tx-lt" style="width:65%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━ C-3 ━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div class="sc-wrap">
+  <div class="sc-meta">
+    <span class="sc-tag tag-c">Consumer · C-3</span>
+    <span class="sc-name">My Profile</span>
+  </div>
+  <div class="wf" style="height:330px">
+    <div class="ann">C-3</div>
+    <div class="tb">
+      <div class="tb-logo"></div>
+      <div class="tb-titles"><div class="tb-t1"></div><div class="tb-t2"></div></div>
+      <div class="tb-tabs">
+        <div class="tb-tab on" style="width:48px"></div>
+        <div class="tb-tab" style="width:34px"></div>
+        <div class="tb-tab" style="width:34px"></div>
+      </div>
+    </div>
+    <div class="body" style="height:298px">
+      <div class="sb" style="width:66px">
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item on"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+      </div>
+      <div class="ct">
+        <div class="pg-h mb3"></div>
+        <div class="pg-s mb5"></div>
+        <div class="g2">
+          <div>
+            <div class="card">
+              <div class="flex gap6 aic mb5">
+                <div class="avatar" style="width:26px;height:26px"></div>
+                <div class="f1"><div class="tx-dk mb3" style="width:65%"></div><div class="tx-lt" style="width:50%"></div></div>
+              </div>
+              <div class="sec-h mb4"></div>
+              <div class="g2 mb4">
+                <div><div class="lbl"></div><div class="field"></div></div>
+                <div><div class="lbl"></div><div class="field"></div></div>
+              </div>
+              <div class="mb4"><div class="lbl"></div><div class="field"></div></div>
+              <div class="g2">
+                <div><div class="lbl"></div><div class="field"></div></div>
+                <div><div class="lbl"></div><div class="field"></div></div>
+              </div>
+              <div class="btn-row"><div class="btn p" style="width:56px"></div></div>
+            </div>
+            <div class="card">
+              <div class="sec-h mb4"></div>
+              <div class="lbl"></div><div class="field mb4"></div>
+              <div class="g2">
+                <div><div class="lbl"></div><div class="field"></div></div>
+                <div><div class="lbl"></div><div class="field"></div></div>
+              </div>
+              <div class="btn-row"><div class="btn p" style="width:56px"></div></div>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="sec-h mb4"></div>
+              <div class="info-r"><div class="info-l"></div><div class="info-v"></div></div>
+              <div class="info-r"><div class="info-l"></div><div class="info-v"></div></div>
+              <div class="info-r"><div class="info-l"></div><div class="info-v"></div></div>
+              <div class="info-r"><div class="info-l"></div><div class="badge" style="width:32px;height:9px"></div></div>
+            </div>
+            <div class="card">
+              <div class="sec-h mb4"></div>
+              <div class="info-r"><div class="info-l"></div><div class="info-v"></div></div>
+              <div class="info-r"><div class="info-l"></div><div class="info-v"></div></div>
+              <div class="info-r"><div class="info-l"></div><div class="info-v"></div></div>
+            </div>
+            <div class="card">
+              <div class="sec-h mb4"></div>
+              <div class="info-r"><div class="tx-lt f1" style="height:4px"></div><div class="toggle"></div></div>
+              <div class="info-r"><div class="tx-lt f1" style="height:4px"></div><div class="toggle"></div></div>
+              <div class="info-r"><div class="tx-lt f1" style="height:4px"></div><div class="toggle"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━ S-1 ━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div class="sc-wrap">
+  <div class="sc-meta">
+    <span class="sc-tag tag-s">Staff · S-1</span>
+    <span class="sc-name">Staff Dashboard</span>
+  </div>
+  <div class="wf" style="height:330px">
+    <div class="ann">S-1</div>
+    <div class="tb">
+      <div class="tb-logo"></div>
+      <div class="tb-titles"><div class="tb-t1"></div><div class="tb-t2"></div></div>
+      <div class="tb-tabs">
+        <div class="tb-tab" style="width:48px"></div>
+        <div class="tb-tab on" style="width:34px"></div>
+        <div class="tb-tab" style="width:34px"></div>
+      </div>
+    </div>
+    <div class="body" style="height:298px">
+      <div class="sb" style="width:66px">
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item on"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+      </div>
+      <div class="ct">
+        <div class="pg-h mb3"></div>
+        <div class="pg-s mb5"></div>
+        <div class="g4 mb5">
+          <div class="stat"><div class="stat-v"></div><div class="stat-l"></div></div>
+          <div class="stat"><div class="stat-v"></div><div class="stat-l"></div></div>
+          <div class="stat"><div class="stat-v"></div><div class="stat-l"></div></div>
+          <div class="stat"><div class="stat-v"></div><div class="stat-l"></div></div>
+        </div>
+        <div class="g2">
+          <div class="card">
+            <div class="tx-dk mb5" style="width:48%"></div>
+            <div class="flex jcsb aic mb4" style="border-bottom:1px solid #EEE;padding-bottom:5px">
+              <div class="f1"><div class="tx-dk mb3" style="width:38%"></div><div class="tx-lt" style="width:70%"></div></div>
+              <div class="flex gap4 aic"><div class="badge" style="width:26px"></div><div class="btn" style="width:20px;height:12px"></div></div>
+            </div>
+            <div class="flex jcsb aic mb4" style="border-bottom:1px solid #EEE;padding-bottom:5px">
+              <div class="f1"><div class="tx-dk mb3" style="width:38%"></div><div class="tx-lt" style="width:66%"></div></div>
+              <div class="flex gap4 aic"><div class="badge" style="width:26px"></div><div class="btn" style="width:20px;height:12px"></div></div>
+            </div>
+            <div class="flex jcsb aic">
+              <div class="f1"><div class="tx-dk mb3" style="width:38%"></div><div class="tx-lt" style="width:60%"></div></div>
+              <div class="flex gap4 aic"><div class="badge" style="width:26px"></div><div class="btn" style="width:20px;height:12px"></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="tx-dk mb5" style="width:48%"></div>
+            <div class="act-item"><div class="act-ic"></div><div class="f1"><div class="tx-dk mb3" style="width:90%"></div><div class="tx-lt" style="width:55%"></div></div></div>
+            <div class="act-item"><div class="act-ic"></div><div class="f1"><div class="tx-dk mb3" style="width:85%"></div><div class="tx-lt" style="width:52%"></div></div></div>
+            <div class="act-item"><div class="act-ic"></div><div class="f1"><div class="tx-dk mb3" style="width:88%"></div><div class="tx-lt" style="width:50%"></div></div></div>
+            <div class="act-item"><div class="act-ic"></div><div class="f1"><div class="tx-dk mb3" style="width:82%"></div><div class="tx-lt" style="width:55%"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━ S-2 ━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div class="sc-wrap">
+  <div class="sc-meta">
+    <span class="sc-tag tag-s">Staff · S-2</span>
+    <span class="sc-name">Request Queue</span>
+  </div>
+  <div class="wf" style="height:330px">
+    <div class="ann">S-2</div>
+    <div class="tb">
+      <div class="tb-logo"></div>
+      <div class="tb-titles"><div class="tb-t1"></div><div class="tb-t2"></div></div>
+      <div class="tb-tabs">
+        <div class="tb-tab" style="width:48px"></div>
+        <div class="tb-tab on" style="width:34px"></div>
+        <div class="tb-tab" style="width:34px"></div>
+      </div>
+    </div>
+    <div class="body" style="height:298px">
+      <div class="sb" style="width:66px">
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item on"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+      </div>
+      <div class="ct">
+        <div class="pg-h mb3"></div>
+        <div class="pg-s mb5"></div>
+        <div class="card mb5">
+          <div class="filter-bar">
+            <div class="field f1" style="height:18px;margin:0"></div>
+            <div class="field" style="width:52px;height:18px;margin:0"></div>
+            <div class="btn" style="width:32px"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tbl-h">
+            <div class="tbl-hc"></div><div class="tbl-hc"></div><div class="tbl-hc"></div>
+            <div class="tbl-hc"></div><div class="tbl-hc"></div><div class="tbl-hc"></div>
+            <div class="tbl-hc" style="max-width:28px"></div><div class="tbl-hc" style="max-width:22px"></div>
+          </div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:28px"></div><div class="btn" style="width:22px;height:12px"></div></div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:28px"></div><div class="btn" style="width:22px;height:12px"></div></div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:28px"></div><div class="btn" style="width:22px;height:12px"></div></div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:28px"></div><div class="btn" style="width:22px;height:12px"></div></div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:28px"></div><div class="btn" style="width:22px;height:12px"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━ S-3 ━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div class="sc-wrap">
+  <div class="sc-meta">
+    <span class="sc-tag tag-s">Staff · S-3</span>
+    <span class="sc-name">Update &amp; Findings</span>
+  </div>
+  <div class="wf" style="height:330px">
+    <div class="ann">S-3</div>
+    <div class="tb">
+      <div class="tb-logo"></div>
+      <div class="tb-titles"><div class="tb-t1"></div><div class="tb-t2"></div></div>
+      <div class="tb-tabs">
+        <div class="tb-tab" style="width:48px"></div>
+        <div class="tb-tab on" style="width:34px"></div>
+        <div class="tb-tab" style="width:34px"></div>
+      </div>
+    </div>
+    <div class="body" style="height:298px">
+      <div class="sb" style="width:66px">
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item on"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+      </div>
+      <div class="ct">
+        <div class="pg-h mb3"></div>
+        <div class="pg-s mb5"></div>
+        <div class="card mb5">
+          <div class="flex jcsb aic mb5">
+            <div><div class="tx-dk mb3" style="width:76px"></div><div class="tx-dk mb3" style="width:100px"></div><div class="tx-lt" style="width:80px"></div></div>
+            <div class="badge" style="width:38px"></div>
+          </div>
+          <div class="lbl"></div><div class="tarea mb4"></div>
+          <div class="lbl"></div><div class="tarea mb4"></div>
+          <div class="g2">
+            <div><div class="lbl"></div><div class="field"></div></div>
+            <div><div class="lbl"></div><div class="field"></div></div>
+          </div>
+          <div class="btn-row"><div class="btn" style="width:38px"></div><div class="btn p" style="width:62px"></div></div>
+        </div>
+        <div class="card">
+          <div class="flex jcsb aic mb5">
+            <div><div class="tx-dk mb3" style="width:76px"></div><div class="tx-dk mb3" style="width:90px"></div><div class="tx-lt" style="width:76px"></div></div>
+            <div class="badge" style="width:38px"></div>
+          </div>
+          <div class="lbl"></div><div class="tarea mb4"></div>
+          <div class="lbl"></div><div class="tarea mb4"></div>
+          <div class="g2">
+            <div><div class="lbl"></div><div class="field"></div></div>
+            <div><div class="lbl"></div><div class="field"></div></div>
+          </div>
+          <div class="btn-row"><div class="btn" style="width:38px"></div><div class="btn p" style="width:62px"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━ S-4 ━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div class="sc-wrap">
+  <div class="sc-meta">
+    <span class="sc-tag tag-s">Staff · S-4</span>
+    <span class="sc-name">Staff Profile</span>
+  </div>
+  <div class="wf" style="height:330px">
+    <div class="ann">S-4</div>
+    <div class="tb">
+      <div class="tb-logo"></div>
+      <div class="tb-titles"><div class="tb-t1"></div><div class="tb-t2"></div></div>
+      <div class="tb-tabs">
+        <div class="tb-tab" style="width:48px"></div>
+        <div class="tb-tab on" style="width:34px"></div>
+        <div class="tb-tab" style="width:34px"></div>
+      </div>
+    </div>
+    <div class="body" style="height:298px">
+      <div class="sb" style="width:66px">
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item on"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+      </div>
+      <div class="ct">
+        <div class="pg-h mb3"></div>
+        <div class="pg-s mb5"></div>
+        <div class="g2">
+          <div>
+            <div class="card">
+              <div class="flex gap6 aic mb5">
+                <div class="avatar" style="width:26px;height:26px"></div>
+                <div class="f1"><div class="tx-dk mb3" style="width:62%"></div><div class="tx-lt" style="width:48%"></div></div>
+              </div>
+              <div class="sec-h mb4"></div>
+              <div class="g3 mb4">
+                <div><div class="lbl"></div><div class="field"></div></div>
+                <div><div class="lbl"></div><div class="field"></div></div>
+                <div><div class="lbl"></div><div class="field"></div></div>
+              </div>
+              <div class="g2 mb4">
+                <div><div class="lbl"></div><div class="field"></div></div>
+                <div><div class="lbl"></div><div class="field"></div></div>
+              </div>
+              <div><div class="lbl"></div><div class="field"></div></div>
+              <div class="btn-row"><div class="btn p" style="width:56px"></div></div>
+            </div>
+            <div class="card">
+              <div class="sec-h mb4"></div>
+              <div class="lbl"></div><div class="field mb4"></div>
+              <div class="g2">
+                <div><div class="lbl"></div><div class="field"></div></div>
+                <div><div class="lbl"></div><div class="field"></div></div>
+              </div>
+              <div class="btn-row"><div class="btn p" style="width:56px"></div></div>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="sec-h mb4"></div>
+              <div class="info-r"><div class="info-l"></div><div class="info-v"></div></div>
+              <div class="info-r"><div class="info-l"></div><div class="info-v"></div></div>
+              <div class="info-r"><div class="info-l"></div><div class="info-v"></div></div>
+              <div class="info-r"><div class="info-l"></div><div class="badge" style="width:30px;height:9px"></div></div>
+            </div>
+            <div class="card">
+              <div class="sec-h mb4"></div>
+              <div class="info-r"><div class="info-l"></div><div class="info-v"></div></div>
+              <div class="info-r"><div class="info-l"></div><div class="info-v"></div></div>
+              <div class="info-r"><div class="info-l"></div><div class="info-v"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━ A-1 ━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div class="sc-wrap">
+  <div class="sc-meta">
+    <span class="sc-tag tag-a">Admin · A-1</span>
+    <span class="sc-name">Analytics Dashboard</span>
+  </div>
+  <div class="wf" style="height:330px">
+    <div class="ann">A-1</div>
+    <div class="tb">
+      <div class="tb-logo"></div>
+      <div class="tb-titles"><div class="tb-t1"></div><div class="tb-t2"></div></div>
+      <div class="tb-tabs">
+        <div class="tb-tab" style="width:48px"></div>
+        <div class="tb-tab" style="width:34px"></div>
+        <div class="tb-tab on" style="width:34px"></div>
+      </div>
+    </div>
+    <div class="body" style="height:298px">
+      <div class="sb" style="width:66px">
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item on"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+      </div>
+      <div class="ct">
+        <div class="pg-h mb3"></div>
+        <div class="pg-s mb5"></div>
+        <div class="g4 mb5">
+          <div class="stat"><div class="stat-v"></div><div class="stat-l"></div><div class="stat-s"></div></div>
+          <div class="stat"><div class="stat-v"></div><div class="stat-l"></div><div class="stat-s"></div></div>
+          <div class="stat"><div class="stat-v"></div><div class="stat-l"></div><div class="stat-s"></div></div>
+          <div class="stat"><div class="stat-v"></div><div class="stat-l"></div><div class="stat-s"></div></div>
+        </div>
+        <div class="g2 mb5">
+          <div class="card">
+            <div class="tx-dk mb4" style="width:52%"></div>
+            <div class="bar-wrap">
+              <div class="bar-col"><div class="bar" style="height:26px"></div><div class="bar-l"></div></div>
+              <div class="bar-col"><div class="bar" style="height:18px"></div><div class="bar-l"></div></div>
+              <div class="bar-col"><div class="bar" style="height:34px"></div><div class="bar-l"></div></div>
+              <div class="bar-col"><div class="bar" style="height:22px"></div><div class="bar-l"></div></div>
+              <div class="bar-col"><div class="bar" style="height:40px"></div><div class="bar-l"></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="tx-dk mb4" style="width:52%"></div>
+            <div class="prog-row"><div class="prog-hd"><div class="prog-tl"></div><div class="prog-vl"></div></div><div class="prog-track"><div class="prog-fill" style="width:65%"></div></div></div>
+            <div class="prog-row"><div class="prog-hd"><div class="prog-tl"></div><div class="prog-vl"></div></div><div class="prog-track"><div class="prog-fill" style="width:25%"></div></div></div>
+            <div class="prog-row"><div class="prog-hd"><div class="prog-tl"></div><div class="prog-vl"></div></div><div class="prog-track"><div class="prog-fill" style="width:10%"></div></div></div>
+          </div>
+        </div>
+        <div class="g2">
+          <div class="card">
+            <div class="tx-dk mb4" style="width:52%"></div>
+            <div class="bar-wrap">
+              <div class="bar-col"><div class="bar" style="height:38px;background:#BBB"></div><div class="bar-l"></div></div>
+              <div class="bar-col"><div class="bar" style="height:26px;background:#BBB"></div><div class="bar-l"></div></div>
+              <div class="bar-col"><div class="bar" style="height:20px;background:#BBB"></div><div class="bar-l"></div></div>
+              <div class="bar-col"><div class="bar" style="height:16px;background:#BBB"></div><div class="bar-l"></div></div>
+              <div class="bar-col"><div class="bar" style="height:14px;background:#BBB"></div><div class="bar-l"></div></div>
+              <div class="bar-col"><div class="bar" style="height:12px;background:#BBB"></div><div class="bar-l"></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="tx-dk mb4" style="width:52%"></div>
+            <div class="flex gap6 aic mb4">
+              <div style="text-align:center"><div style="height:16px;background:#888;border-radius:2px;width:28px;margin-bottom:2px"></div><div class="tx-lt" style="width:28px"></div></div>
+              <div class="f1">
+                <div class="prog-row"><div class="prog-hd"><div class="prog-tl"></div><div class="prog-vl"></div></div><div class="prog-track"><div class="prog-fill" style="width:75%"></div></div></div>
+                <div class="prog-row"><div class="prog-hd"><div class="prog-tl"></div><div class="prog-vl"></div></div><div class="prog-track"><div class="prog-fill" style="width:25%"></div></div></div>
+              </div>
+            </div>
+            <div class="info-r"><div class="info-l"></div><div class="badge" style="width:28px;height:9px"></div></div>
+            <div class="info-r"><div class="info-l"></div><div class="badge" style="width:28px;height:9px"></div></div>
+            <div class="info-r"><div class="info-l"></div><div class="badge" style="width:28px;height:9px"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━ A-2 ━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div class="sc-wrap">
+  <div class="sc-meta">
+    <span class="sc-tag tag-a">Admin · A-2</span>
+    <span class="sc-name">All Service Requests</span>
+  </div>
+  <div class="wf" style="height:330px">
+    <div class="ann">A-2</div>
+    <div class="tb">
+      <div class="tb-logo"></div>
+      <div class="tb-titles"><div class="tb-t1"></div><div class="tb-t2"></div></div>
+      <div class="tb-tabs">
+        <div class="tb-tab" style="width:48px"></div>
+        <div class="tb-tab" style="width:34px"></div>
+        <div class="tb-tab on" style="width:34px"></div>
+      </div>
+    </div>
+    <div class="body" style="height:298px">
+      <div class="sb" style="width:66px">
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item on"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+      </div>
+      <div class="ct">
+        <div class="pg-h mb3"></div>
+        <div class="pg-s mb5"></div>
+        <div class="card mb5">
+          <div class="filter-bar">
+            <div class="field f1" style="height:18px;margin:0"></div>
+            <div class="field" style="width:50px;height:18px;margin:0"></div>
+            <div class="field" style="width:44px;height:18px;margin:0"></div>
+            <div class="btn" style="width:30px"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tbl-h">
+            <div class="tbl-hc"></div><div class="tbl-hc"></div><div class="tbl-hc"></div>
+            <div class="tbl-hc"></div><div class="tbl-hc"></div><div class="tbl-hc"></div>
+            <div class="tbl-hc"></div><div class="tbl-hc" style="max-width:28px"></div><div class="tbl-hc" style="max-width:20px"></div>
+          </div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:26px"></div><div class="btn" style="width:20px;height:12px"></div></div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:26px"></div><div class="btn" style="width:20px;height:12px"></div></div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:26px"></div><div class="btn" style="width:20px;height:12px"></div></div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:26px"></div><div class="btn" style="width:20px;height:12px"></div></div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:26px"></div><div class="btn" style="width:20px;height:12px"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━ A-3 ━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div class="sc-wrap">
+  <div class="sc-meta">
+    <span class="sc-tag tag-a">Admin · A-3</span>
+    <span class="sc-name">Approval Queue</span>
+  </div>
+  <div class="wf" style="height:330px">
+    <div class="ann">A-3</div>
+    <div class="tb">
+      <div class="tb-logo"></div>
+      <div class="tb-titles"><div class="tb-t1"></div><div class="tb-t2"></div></div>
+      <div class="tb-tabs">
+        <div class="tb-tab" style="width:48px"></div>
+        <div class="tb-tab" style="width:34px"></div>
+        <div class="tb-tab on" style="width:34px"></div>
+      </div>
+    </div>
+    <div class="body" style="height:298px">
+      <div class="sb" style="width:66px">
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item on"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+      </div>
+      <div class="ct">
+        <div class="pg-h mb3"></div>
+        <div class="pg-s mb5"></div>
+        <div class="card mb5">
+          <div class="flex jcsb aic mb5">
+            <div><div class="tx-dk mb3" style="width:88px"></div><div class="tx-dk mb3" style="width:100px"></div><div class="tx-lt" style="width:90px"></div></div>
+            <div class="badge" style="width:46px"></div>
+          </div>
+          <div class="sec-h mb4"></div>
+          <div class="g3 mb5">
+            <div class="sig"><div class="sig-n"></div><div class="sig-p"></div><div class="sig-p"></div></div>
+            <div class="sig"><div class="sig-n"></div><div class="sig-p"></div><div class="sig-p"></div></div>
+            <div class="sig"><div class="sig-n"></div><div class="sig-p"></div><div class="sig-p"></div></div>
+          </div>
+          <div class="btn-row"><div class="btn d" style="width:36px"></div><div class="btn p" style="width:62px"></div></div>
+        </div>
+        <div class="card">
+          <div class="flex jcsb aic mb5">
+            <div><div class="tx-dk mb3" style="width:88px"></div><div class="tx-dk mb3" style="width:95px"></div><div class="tx-lt" style="width:85px"></div></div>
+            <div class="badge" style="width:46px"></div>
+          </div>
+          <div class="sec-h mb4"></div>
+          <div class="g3 mb5">
+            <div class="sig"><div class="sig-n"></div><div class="sig-p"></div><div class="sig-p"></div></div>
+            <div class="sig"><div class="sig-n"></div><div class="sig-p"></div><div class="sig-p"></div></div>
+            <div class="sig"><div class="sig-n"></div><div class="sig-p"></div><div class="sig-p"></div></div>
+          </div>
+          <div class="btn-row"><div class="btn d" style="width:36px"></div><div class="btn p" style="width:62px"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━ A-4 ━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div class="sc-wrap">
+  <div class="sc-meta">
+    <span class="sc-tag tag-a">Admin · A-4</span>
+    <span class="sc-name">User Accounts</span>
+  </div>
+  <div class="wf" style="height:330px">
+    <div class="ann">A-4</div>
+    <div class="tb">
+      <div class="tb-logo"></div>
+      <div class="tb-titles"><div class="tb-t1"></div><div class="tb-t2"></div></div>
+      <div class="tb-tabs">
+        <div class="tb-tab" style="width:48px"></div>
+        <div class="tb-tab" style="width:34px"></div>
+        <div class="tb-tab on" style="width:34px"></div>
+      </div>
+    </div>
+    <div class="body" style="height:298px">
+      <div class="sb" style="width:66px">
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item on"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+      </div>
+      <div class="ct">
+        <div class="pg-h mb3"></div>
+        <div class="pg-s mb5"></div>
+        <div class="card mb5">
+          <div class="filter-bar">
+            <div class="field f1" style="height:18px;margin:0"></div>
+            <div class="field" style="width:50px;height:18px;margin:0"></div>
+            <div class="field" style="width:44px;height:18px;margin:0"></div>
+            <div class="btn p" style="width:46px"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tbl-h">
+            <div class="tbl-hc"></div><div class="tbl-hc" style="max-width:28px"></div>
+            <div class="tbl-hc"></div><div class="tbl-hc"></div>
+            <div class="tbl-hc" style="max-width:26px"></div><div class="tbl-hc" style="max-width:40px"></div>
+          </div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="badge" style="width:26px"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:24px"></div><div class="flex gap4"><div class="btn" style="width:20px;height:12px"></div><div class="btn d" style="width:26px;height:12px"></div></div></div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="badge" style="width:26px"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:24px"></div><div class="flex gap4"><div class="btn" style="width:20px;height:12px"></div><div class="btn d" style="width:26px;height:12px"></div></div></div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="badge" style="width:26px"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:24px"></div><div class="flex gap4"><div class="btn" style="width:20px;height:12px"></div><div class="btn d" style="width:26px;height:12px"></div></div></div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="badge" style="width:26px"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:24px"></div><div class="flex gap4"><div class="btn" style="width:20px;height:12px"></div><div class="btn d" style="width:26px;height:12px"></div></div></div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="badge" style="width:26px"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:24px"></div><div class="flex gap4"><div class="btn" style="width:20px;height:12px"></div><div class="btn d" style="width:26px;height:12px"></div></div></div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="badge" style="width:26px"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:24px"></div><div class="flex gap4"><div class="btn" style="width:20px;height:12px"></div><div class="btn d" style="width:26px;height:12px"></div></div></div>
+          <div class="tbl-r"><div class="tbl-c dk"></div><div class="badge" style="width:26px"></div><div class="tbl-c"></div><div class="tbl-c"></div><div class="badge" style="width:24px"></div><div class="flex gap4"><div class="btn" style="width:20px;height:12px"></div><div class="btn d" style="width:26px;height:12px"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━ A-5 ━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div class="sc-wrap">
+  <div class="sc-meta">
+    <span class="sc-tag tag-a">Admin · A-5</span>
+    <span class="sc-name">Admin Profile</span>
+  </div>
+  <div class="wf" style="height:330px">
+    <div class="ann">A-5</div>
+    <div class="tb">
+      <div class="tb-logo"></div>
+      <div class="tb-titles"><div class="tb-t1"></div><div class="tb-t2"></div></div>
+      <div class="tb-tabs">
+        <div class="tb-tab" style="width:48px"></div>
+        <div class="tb-tab" style="width:34px"></div>
+        <div class="tb-tab on" style="width:34px"></div>
+      </div>
+    </div>
+    <div class="body" style="height:298px">
+      <div class="sb" style="width:66px">
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+        <div class="sb-sec">
+          <div class="sb-lbl"></div>
+          <div class="sb-item"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+          <div class="sb-item on"><div class="sb-ic"></div><div class="sb-tx"></div></div>
+        </div>
+      </div>
+      <div class="ct">
+        <div class="pg-h mb3"></div>
+        <div class="pg-s mb5"></div>
+        <div class="g2">
+          <div>
+            <div class="card">
+              <div class="flex gap6 aic mb5">
+                <div class="avatar" style="width:26px;height:26px"></div>
+                <div class="f1"><div class="tx-dk mb3" style="width:62%"></div><div class="tx-lt" style="width:48%"></div></div>
+              </div>
+              <div class="sec-h mb4"></div>
+              <div class="g3 mb4">
+                <div><div class="lbl"></div><div class="field"></div></div>
+                <div><div class="lbl"></div><div class="field"></div></div>
+                <div><div class="lbl"></div><div class="field"></div></div>
+              </div>
+              <div class="g2 mb4">
+                <div><div class="lbl"></div><div class="field"></div></div>
+                <div><div class="lbl"></div><div class="field"></div></div>
+              </div>
+              <div><div class="lbl"></div><div class="field"></div></div>
+              <div class="btn-row"><div class="btn p" style="width:56px"></div></div>
+            </div>
+            <div class="card">
+              <div class="sec-h mb4"></div>
+              <div class="lbl"></div><div class="field mb4"></div>
+              <div class="g2">
+                <div><div class="lbl"></div><div class="field"></div></div>
+                <div><div class="lbl"></div><div class="field"></div></div>
+              </div>
+              <div class="btn-row"><div class="btn p" style="width:56px"></div></div>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="sec-h mb4"></div>
+              <div class="info-r"><div class="info-l"></div><div class="info-v"></div></div>
+              <div class="info-r"><div class="info-l"></div><div class="info-v"></div></div>
+              <div class="info-r"><div class="info-l"></div><div class="info-v"></div></div>
+              <div class="info-r"><div class="info-l"></div><div class="badge" style="width:30px;height:9px"></div></div>
+            </div>
+            <div class="card">
+              <div class="sec-h mb4"></div>
+              <div class="info-r"><div class="info-l"></div><div class="info-v"></div></div>
+              <div class="info-r"><div class="info-l"></div><div class="info-v"></div></div>
+              <div class="info-r"><div class="info-l"></div><div class="info-v"></div></div>
+              <div class="info-r"><div class="info-l"></div><div class="info-v"></div></div>
+            </div>
+            <div class="card">
+              <div class="sec-h mb4"></div>
+              <div class="info-r"><div class="tx-lt f1" style="height:4px"></div><div class="toggle"></div></div>
+              <div class="info-r"><div class="tx-lt f1" style="height:4px"></div><div class="toggle"></div></div>
+              <div class="info-r"><div class="tx-lt f1" style="height:4px"></div><div class="toggle"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /screen-grid -->
+
+<!-- ══════════ PROPERTIES TABLE ══════════ -->
+<div class="props-wrap">
+  <div class="props-title">Frame &amp; Component Properties</div>
+  <table class="props-tbl">
+    <thead>
+      <tr>
+        <th>Screen(s)</th><th>Component</th><th>Width</th><th>Height</th>
+        <th>Border Radius</th><th>Fill</th><th>Border / Stroke</th><th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="tbl-sec"><td colspan="8">GLOBAL LAYOUT — 1440 × 900 px desktop</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Full Screen Frame</td><td>1440 px</td><td>900 px</td><td>—</td><td>#F4F6F9</td><td>—</td><td>Desktop viewport</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Top Navigation Bar</td><td>1440 px</td><td>57 px</td><td>—</td><td>#0C447C</td><td>—</td><td>Sticky top; z-index 50</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Logo Circle</td><td>36 px</td><td>36 px</td><td>50%</td><td>#FFFFFF</td><td>—</td><td>Left side of top bar</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Portal Tab — Inactive</td><td>~80 px</td><td>32 px</td><td>6 px</td><td>transparent</td><td>1.5 px rgba(255,255,255,.35)</td><td>Font 12 px / 600 / white</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Portal Tab — Active</td><td>~80 px</td><td>32 px</td><td>6 px</td><td>#FFFFFF</td><td>1.5 px #FFFFFF</td><td>Color #0C447C</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Sidebar</td><td>196 px</td><td>843 px</td><td>—</td><td>#FFFFFF</td><td>Right 1 px #E5E9F0</td><td>Fills remaining height</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Sidebar Section Label</td><td>auto</td><td>auto</td><td>—</td><td>—</td><td>—</td><td>10 px / 700 / uppercase / #9AA3B2; padding 10 px 6 px 4 px</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Sidebar Item — Inactive</td><td>176 px</td><td>36 px</td><td>8 px</td><td>transparent</td><td>—</td><td>Padding 8 px 10 px; gap 9 px; color #4A5568</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Sidebar Item — Active</td><td>176 px</td><td>36 px</td><td>8 px</td><td>#E6F1FB</td><td>—</td><td>Color #0C447C; font-weight 600</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Content Area</td><td>1244 px</td><td>843 px</td><td>—</td><td>#F4F6F9</td><td>—</td><td>Padding 22 px all sides</td></tr>
+      <tr class="tbl-sec"><td colspan="8">SHARED COMPONENTS</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Card</td><td>100%</td><td>auto</td><td>12 px</td><td>#FFFFFF</td><td>1 px #E5E9F0</td><td>Padding 20 px; margin-bottom 16 px</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Section Label</td><td>auto</td><td>auto</td><td>—</td><td>—</td><td>Bottom 1 px #F0F4F8</td><td>11 px / 700 / uppercase / #9AA3B2</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Page Title</td><td>auto</td><td>auto</td><td>—</td><td>—</td><td>—</td><td>20 px / 700 / #1A1A2E; margin-bottom 3 px</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Page Subtitle</td><td>auto</td><td>auto</td><td>—</td><td>—</td><td>—</td><td>13 px / 400 / #718096; margin-bottom 20 px</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Button — Primary</td><td>auto (min 80 px)</td><td>36 px</td><td>8 px</td><td>#0C447C</td><td>1.5 px #0C447C</td><td>Font 13 px / 600 / #FFFFFF; gap 5 px</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Button — Default</td><td>auto (min 80 px)</td><td>36 px</td><td>8 px</td><td>#FFFFFF</td><td>1.5 px #D1D8E0</td><td>Font 13 px / 600 / #1A1A2E</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Button — Small</td><td>auto (min 50 px)</td><td>28 px</td><td>8 px</td><td>#FFFFFF</td><td>1.5 px #D1D8E0</td><td>Font 12 px; padding 4 px 10 px</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Button — Danger</td><td>auto</td><td>36 px</td><td>8 px</td><td>#FFFFFF</td><td>1.5 px #A32D2D</td><td>Color #A32D2D</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Badge / Status Pill</td><td>auto (~70 px)</td><td>22 px</td><td>20 px</td><td>state-based</td><td>—</td><td>Padding 3 px 10 px; font 11 px / 700</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Form Input Field</td><td>100%</td><td>36 px</td><td>8 px</td><td>#FFFFFF</td><td>1.5 px #D1D8E0</td><td>Padding 8 px 10 px; focus border #378ADD</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Textarea</td><td>100%</td><td>72 px min</td><td>8 px</td><td>#FFFFFF</td><td>1.5 px #D1D8E0</td><td>Resizable vertically</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Info Row</td><td>100%</td><td>auto</td><td>—</td><td>—</td><td>Bottom 1 px #F0F4F8</td><td>Flex space-between; padding 8 px 0</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Divider</td><td>100%</td><td>1 px</td><td>—</td><td>#E5E9F0</td><td>—</td><td>Margin 16 px 0</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Table — Header Row</td><td>100%</td><td>32 px</td><td>—</td><td>#F0F0F0</td><td>Bottom 1 px #E5E9F0</td><td>Font 11 px / 700 / uppercase / #718096</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Table — Body Row</td><td>100%</td><td>40 px</td><td>—</td><td>#FFFFFF / #FAFBFD</td><td>Bottom 1 px #F0F4F8</td><td>Hover #FAFBFD; padding 10 px per cell</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Modal Overlay</td><td>100 vw</td><td>100 vh</td><td>—</td><td>rgba(0,0,0,.45)</td><td>—</td><td>Fixed; z-index 200; padding 20 px</td></tr>
+      <tr><td><span class="ptag">ALL</span></td><td class="comp">Modal Box</td><td>520 px</td><td>auto (max 88 vh)</td><td>14 px</td><td>#FFFFFF</td><td>—</td><td>Padding 24 px; shadow 0 20 60 rgba(0,0,0,.18)</td></tr>
+      <tr class="tbl-sec"><td colspan="8">SCREEN-SPECIFIC COMPONENTS</td></tr>
+      <tr><td><span class="ptag">C-1</span></td><td class="comp">Checkbox Concern Item</td><td>auto (~110 px)</td><td>34 px</td><td>8 px</td><td>#FFFFFF</td><td>1.5 px #D1D8E0</td><td>9 items; flex-wrap; gap 8 px; hover #EAF3F9 / border #378ADD</td></tr>
+      <tr><td><span class="ptag">C-1</span><span class="ptag">A-3</span></td><td class="comp">Approval Signature Box</td><td>100% of column</td><td>64 px</td><td>8 px</td><td>transparent</td><td>1.5 px dashed #D1D8E0</td><td>Padding 12 px; text-align center; 3-col grid</td></tr>
+      <tr><td><span class="ptag">C-2</span></td><td class="comp">Request Status Bar</td><td>100%</td><td>36 px</td><td>10 px</td><td>#F9FAFC</td><td>1 px #E5E9F0</td><td>4 equal steps; done #EAF4EC; active #EBF4FD; wait #F9FAFC</td></tr>
+      <tr><td><span class="ptag">C-2</span></td><td class="comp">Timeline Item</td><td>100%</td><td>auto</td><td>—</td><td>—</td><td>—</td><td>Flex; gap 12 px; dot 20×20 px circle; connector line 1.5 px #E5E9F0</td></tr>
+      <tr><td><span class="ptag">C-3</span><span class="ptag">S-4</span><span class="ptag">A-5</span></td><td class="comp">Profile Avatar Circle</td><td>70 px</td><td>70 px</td><td>50%</td><td>role-based color</td><td>—</td><td>Initials text; font 26 px / 700</td></tr>
+      <tr><td><span class="ptag">C-3</span><span class="ptag">A-5</span></td><td class="comp">Notification Toggle Row</td><td>100%</td><td>32 px</td><td>—</td><td>—</td><td>Bottom 1 px #F0F4F8</td><td>Label flex-1; checkbox toggle right</td></tr>
+      <tr><td><span class="ptag">S-1</span><span class="ptag">A-1</span></td><td class="comp">Stat Card</td><td>auto (¼ of row)</td><td>80 px</td><td>12 px</td><td>#FFFFFF</td><td>1 px #E5E9F0</td><td>Padding 16 px 18 px; value font 26 px / 700</td></tr>
+      <tr><td><span class="ptag">S-1</span></td><td class="comp">Activity Item</td><td>100%</td><td>auto</td><td>—</td><td>—</td><td>Bottom 1 px #F0F4F8</td><td>Flex; gap 12 px; icon circle 34×34 px</td></tr>
+      <tr><td><span class="ptag">S-2</span><span class="ptag">A-2</span><span class="ptag">A-4</span></td><td class="comp">Filter Bar</td><td>100%</td><td>auto</td><td>—</td><td>—</td><td>—</td><td>Inside card; flex row; search + dropdowns + button; gap 8 px</td></tr>
+      <tr><td><span class="ptag">A-1</span></td><td class="comp">Bar Chart Container</td><td>100%</td><td>100 px</td><td>—</td><td>transparent</td><td>—</td><td>Flex; align-items flex-end; gap 8 px</td></tr>
+      <tr><td><span class="ptag">A-1</span></td><td class="comp">Progress Bar Track</td><td>100%</td><td>7 px</td><td>3 px</td><td>#F0F4F8</td><td>—</td><td>Overflow hidden</td></tr>
+      <tr><td><span class="ptag">A-1</span></td><td class="comp">Progress Bar Fill</td><td>dynamic %</td><td>7 px</td><td>3 px</td><td>status-based color</td><td>—</td><td>Width driven by data percentage</td></tr>
+      <tr><td><span class="ptag">C-2</span></td><td class="comp">Satisfaction Option (Yes/No)</td><td>100%</td><td>40 px</td><td>8 px</td><td>#FAFAFA</td><td>1.5 px #D1D8E0</td><td>Yes selected #D4EDDA / #155724; No #F8D7DA / #721C24</td></tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
